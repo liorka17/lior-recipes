@@ -1,0 +1,40 @@
+<main class="container page-shell">
+  <section class="page-title">
+    <div>
+      <h1>מתכונים למשתמשים</h1>
+      <p>בחרו מתכון, בדקו את זמן ההכנה והכינו מנה טעימה בבית.</p>
+    </div>
+    <a routerLink="/admin" class="btn btn-outline-theme">
+      <i class="fas fa-user-gear"></i>
+      מעבר לניהול
+    </a>
+  </section>
+
+  <ng-container *ngIf="recipes$ | async as recipes">
+    <div class="empty-state" *ngIf="recipes.length === 0">
+      עדיין אין מתכונים להצגה.
+    </div>
+
+    <section class="recipes-grid" *ngIf="recipes.length > 0">
+      <article class="recipe-card shadow-effect" *ngFor="let recipe of recipes">
+        <div class="recipe-image">
+          <img [src]="recipe.imageUrl || 'assets/recipe-placeholder.svg'" [alt]="recipe.title" />
+        </div>
+
+        <div class="recipe-content">
+          <div class="recipe-meta">
+            <span>{{ recipe.category }}</span>
+            <span>{{ recipe.prepTime }} דקות</span>
+            <span>{{ recipe.difficulty }}</span>
+          </div>
+
+          <h2>{{ recipe.title }}</h2>
+          <p>{{ recipe.description }}</p>
+
+          <h3>מצרכים</h3>
+          <pre>{{ recipe.ingredients }}</pre>
+        </div>
+      </article>
+    </section>
+  </ng-container>
+</main>

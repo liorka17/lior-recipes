@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="תמונה למתכון">
+  <rect width="640" height="480" fill="#e5f5ea"/>
+  <circle cx="320" cy="230" r="86" fill="#ffffff"/>
+  <path d="M220 330c34-50 73-75 117-75s83 25 117 75" fill="none" stroke="#026467" stroke-width="24" stroke-linecap="round"/>
+  <path d="M276 180h88c20 0 36 16 36 36v12H240v-12c0-20 16-36 36-36Z" fill="#026467"/>
+  <path d="M262 160c0-42 26-70 58-70s58 28 58 70" fill="none" stroke="#026467" stroke-width="18" stroke-linecap="round"/>
+  <text x="320" y="390" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#026467">Lior Recipes</text>
+</svg>

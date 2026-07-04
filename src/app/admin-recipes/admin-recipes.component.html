@@ -1,0 +1,120 @@
+<main class="container page-shell">
+  <section class="page-title">
+    <div>
+      <h1>ניהול מתכונים</h1>
+      <p>כאן אפשר לנהל את התפריט, לעדכן פרטים ולהוסיף תמונות למנות.</p>
+    </div>
+    <a routerLink="/recipes" class="btn btn-outline-theme">
+      <i class="fas fa-eye"></i>
+      צפייה כמשתמש
+    </a>
+  </section>
+
+  <section class="admin-grid">
+    <div class="admin-panel shadow-effect">
+      <h2>{{ formStatus }} מתכון</h2>
+
+      <div class="alert alert-info" *ngIf="message">
+        {{ message }}
+      </div>
+
+      <form [formGroup]="recipeForm" (ngSubmit)="onSubmit()">
+        <div class="form-row">
+          <div class="form-group col-md-6">
+            <label>שם מתכון</label>
+            <input type="text" class="form-control shadow-effect" formControlName="title" placeholder="לדוגמה: פסטה שמנת פטריות" />
+            <small class="text-danger" *ngIf="recipeForm.get('title')?.touched && recipeForm.get('title')?.invalid">
+              חובה להזין שם מתכון.
+            </small>
+          </div>
+
+          <div class="form-group col-md-6">
+            <label>קטגוריה</label>
+            <select class="form-control shadow-effect" formControlName="category">
+              <option value="">בחר קטגוריה</option>
+              <option value="ארוחת בוקר">ארוחת בוקר</option>
+              <option value="עיקריות">עיקריות</option>
+              <option value="קינוחים">קינוחים</option>
+              <option value="סלטים">סלטים</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group col-md-6">
+            <label>זמן הכנה בדקות</label>
+            <input type="number" min="1" class="form-control shadow-effect" formControlName="prepTime" />
+          </div>
+
+          <div class="form-group col-md-6">
+            <label>רמת קושי</label>
+            <select class="form-control shadow-effect" formControlName="difficulty">
+              <option value="קל">קל</option>
+              <option value="בינוני">בינוני</option>
+              <option value="מתקדם">מתקדם</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>תיאור קצר</label>
+          <textarea class="form-control shadow-effect" rows="3" formControlName="description" placeholder="תיאור שיופיע למשתמשים"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>מצרכים</label>
+          <textarea class="form-control shadow-effect" rows="4" formControlName="ingredients" placeholder="כתוב כל מצרך בשורה נפרדת"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>תמונה</label>
+          <input type="file" class="form-control-file" accept="image/*" (change)="onFileSelected($event)" />
+        </div>
+
+        <div class="image-preview" *ngIf="imagePreview">
+          <img [src]="imagePreview" alt="תצוגה מקדימה של המתכון" />
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-theme" [disabled]="recipeForm.invalid || isSaving">
+            <i class="fas fa-save"></i>
+            {{ isSaving ? 'שומר...' : formStatus + ' מתכון' }}
+          </button>
+
+          <button type="button" class="btn btn-light" (click)="resetForm()">
+            <i class="fas fa-rotate-right"></i>
+            ניקוי
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <div class="admin-panel shadow-effect">
+      <h2>רשימת מתכונים</h2>
+
+      <ng-container *ngIf="recipes$ | async as recipes">
+        <div class="empty-state" *ngIf="recipes.length === 0">
+          עדיין אין מתכונים. הוסף את המתכון הראשון בטופס.
+        </div>
+
+        <div class="recipe-row" *ngFor="let recipe of recipes">
+          <img [src]="recipe.imageUrl || 'assets/recipe-placeholder.svg'" [alt]="recipe.title" />
+
+          <div class="recipe-row-content">
+            <h3>{{ recipe.title }}</h3>
+            <p>{{ recipe.category }} · {{ recipe.prepTime }} דקות · {{ recipe.difficulty }}</p>
+          </div>
+
+          <div class="recipe-row-actions">
+            <button type="button" class="icon-btn edit" title="עריכה" (click)="editRecipe(recipe)">
+              <i class="fas fa-pen"></i>
+            </button>
+            <button type="button" class="icon-btn delete" title="מחיקה" (click)="deleteRecipe(recipe)">
+              <i class="fas fa-trash"></i>
+            </button>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+  </section>
+</main>
